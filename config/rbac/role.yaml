@@ -1,0 +1,32 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - monitoring.first.operator
+  resources:
+  - websitemonitors
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - monitoring.first.operator
+  resources:
+  - websitemonitors/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - monitoring.first.operator
+  resources:
+  - websitemonitors/status
+  verbs:
+  - get
+  - patch
+  - update
